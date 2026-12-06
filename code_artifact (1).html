@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>台南二日遊行前通知 🍢</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons CDN -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Google Font: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            tainan: {
+              primary: '#E06D53',    // 府城赤磚紅
+              secondary: '#E8A87C',  // 暖木橘
+              dark: '#2D2926',       // 炭焙墨色
+              light: '#FAF7F2',      // 溫暖米白
+              card: '#FFFFFF',
+              accent: '#41B3A3',     // 質感水綠
+              amber: '#F59E0B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F4EFEA;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .badge-shimmer {
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 2.5s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+  </style>
+</head>
+<body class="font-sans text-tainan-dark antialiased min-h-screen flex justify-center pb-24">
+
+  <!-- Mobile Screen Container -->
+  <main class="w-full max-w-md bg-tainan-light min-h-screen shadow-2xl relative flex flex-col">
+    
+    <!-- Hero Header -->
+    <header class="relative bg-gradient-to-br from-tainan-primary via-[#D85A3F] to-[#B34026] text-white pt-10 pb-14 px-6 rounded-b-[2.5rem] shadow-lg overflow-hidden">
+      <!-- Decorative background circles -->
+      <div class="absolute -right-12 -top-12 w-44 h-44 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+      <div class="absolute -left-10 bottom-0 w-32 h-32 bg-yellow-400/15 rounded-full blur-lg pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <div class="flex items-center justify-between mb-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-md border border-white/30 text-white tracking-wider">
+            <i class="ph-fill ph-map-pin"></i> 府城漫步微醺之旅
+          </span>
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-tainan-dark shadow-sm">
+            <i class="ph-bold ph-users"></i> 11 人同行
+          </span>
+        </div>
+
+        <h1 class="text-3xl font-extrabold tracking-tight mb-2 flex items-center gap-2">
+          台南二日遊行前通知
+        </h1>
+        <p class="text-white/85 text-sm flex items-center gap-2 font-medium">
+          <i class="ph-bold ph-calendar-blank text-base"></i> 12/12 (五) — 12/13 (六)
+          <span class="text-white/40">|</span>
+          <i class="ph-bold ph-sneaker-move text-base"></i> 全程散步慢活
+        </p>
+      </div>
+
+      <!-- Quick Status Cards -->
+      <div class="grid grid-cols-2 gap-3 mt-6">
+        <div class="bg-white/15 backdrop-blur-md border border-white/20 p-3 rounded-2xl">
+          <div class="text-white/70 text-xs font-medium flex items-center gap-1">
+            <i class="ph-bold ph-clock"></i> 集合時間
+          </div>
+          <div class="text-lg font-bold text-white mt-0.5">12/12 14:30 前</div>
+          <div class="text-[11px] text-white/80">Airbnb 民宿門口</div>
+        </div>
+
+        <div class="bg-white/15 backdrop-blur-md border border-white/20 p-3 rounded-2xl">
+          <div class="text-white/70 text-xs font-medium flex items-center gap-1">
+            <i class="ph-bold ph-wallet"></i> 每人應繳
+          </div>
+          <div class="text-lg font-bold text-amber-300 mt-0.5">$1,731 <span class="text-xs text-white/90">元</span></div>
+          <div class="text-[11px] text-white/80">含住 $1,231 + 公費 $500</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Sticky Pill Tabs -->
+    <nav class="sticky top-0 z-40 px-4 -mt-6">
+      <div class="bg-white/95 backdrop-blur-md rounded-2xl p-1.5 shadow-md border border-tainan-dark/5 flex gap-1 justify-between text-xs font-bold text-gray-500">
+        <button onclick="switchTab('itinerary')" id="tab-itinerary" class="tab-btn flex-1 py-2 rounded-xl text-center transition-all bg-tainan-primary text-white shadow-sm flex items-center justify-center gap-1">
+          <i class="ph-bold ph-path text-sm"></i> 行程動線
+        </button>
+        <button onclick="switchTab('talk')" id="tab-talk" class="tab-btn flex-1 py-2 rounded-xl text-center transition-all hover:text-tainan-primary flex items-center justify-center gap-1">
+          <i class="ph-bold ph-microphone text-sm"></i> 3分短講
+        </button>
+        <button onclick="switchTab('punish')" id="tab-punish" class="tab-btn flex-1 py-2 rounded-xl text-center transition-all hover:text-tainan-primary flex items-center justify-center gap-1">
+          <i class="ph-bold ph-brandy text-sm"></i> 罰酒六瓶
+        </button>
+        <button onclick="switchTab('payment')" id="tab-payment" class="tab-btn flex-1 py-2 rounded-xl text-center transition-all hover:text-tainan-primary flex items-center justify-center gap-1">
+          <i class="ph-bold ph-credit-card text-sm"></i> 費用匯款
+        </button>
+      </div>
+    </nav>
+
+    <!-- Content Sections -->
+    <div class="p-5 flex-1 space-y-6">
+
+      <!-- SECTION 1: 行程動線 (ITINERARY) -->
+      <section id="content-itinerary" class="space-y-4">
+        
+        <!-- Accommodation Card -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-stone-200/70 relative overflow-hidden">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-tainan-primary tracking-wider uppercase bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200">
+                Airbnb 民宿大本營
+              </span>
+              <h3 class="text-lg font-bold text-tainan-dark mt-1">台南中西區忠義路二段158巷11號</h3>
+              <p class="text-xs text-gray-500 mt-1 flex items-center gap-1">
+                <i class="ph-fill ph-check-circle text-emerald-500"></i> 15:00 入住｜有電視、投影、麥克風
+              </p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=台南市中西區忠義路二段158巷11號" target="_blank" class="w-10 h-10 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center text-tainan-primary active:scale-90 transition">
+              <i class="ph-bold ph-navigation-arrow text-lg"></i>
+            </a>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-600">
+            <span class="flex items-center gap-1">
+              <i class="ph-bold ph-sneakers text-tainan-primary"></i> 交通方式：全行程步行漫步
+            </span>
+            <button onclick="copyText('台南市中西區忠義路二段158巷11號', '民宿地址已複製！')" class="text-tainan-primary font-bold hover:underline">
+              複製地址
+            </button>
+          </div>
+        </div>
+
+        <!-- Timeline Day 1 -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-stone-200/70">
+          <div class="flex items-center gap-2 mb-4 pb-2 border-b border-gray-100">
+            <span class="w-7 h-7 rounded-xl bg-tainan-primary text-white flex items-center justify-center font-black text-xs">D1</span>
+            <h2 class="font-extrabold text-base text-gray-800">12/12 (五) 第一天流程</h2>
+          </div>
+
+          <div class="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-orange-200">
+            
+            <!-- Step 1 -->
+            <div class="relative">
+              <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-white border-2 border-tainan-primary"></div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs font-black text-tainan-primary tracking-wide">14:30 前</span>
+                <span class="text-[11px] text-gray-400">自行抵達市區</span>
+              </div>
+              <div class="font-bold text-gray-800 text-sm mt-0.5">民宿門口集合</div>
+              <p class="text-xs text-gray-500 mt-0.5">準時抵達放行李，休整梳洗一下。</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative">
+              <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-white border-2 border-tainan-primary"></div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs font-black text-tainan-primary tracking-wide">15:00</span>
+                <span class="text-[11px] px-1.5 py-0.5 bg-orange-100 text-tainan-primary rounded font-bold">Check-in</span>
+              </div>
+              <div class="font-bold text-gray-800 text-sm mt-0.5">正式入住 Airbnb</div>
+              <p class="text-xs text-gray-500 mt-0.5">房間分配、測試短講電視影音設備。</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative">
+              <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-tainan-primary border-2 border-white shadow-sm"></div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs font-black text-tainan-primary tracking-wide">晚餐時間</span>
+                <span class="text-[11px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded">走路約 12 分</span>
+              </div>
+              <div class="font-bold text-gray-800 text-sm mt-0.5 flex items-center justify-between">
+                <span>梅鑫海產店 🐟</span>
+                <a href="https://maps.google.com/?cid=16377755675404557082" target="_blank" class="text-tainan-primary hover:underline text-xs flex items-center gap-0.5">
+                  地圖 <i class="ph-bold ph-arrow-up-right"></i>
+                </a>
+              </div>
+              <p class="text-xs text-gray-500 mt-0.5">海安路人氣海鮮熱炒，大口吃魚開胃暖身！現場拆帳。</p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="relative">
+              <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-amber-500 border-2 border-white shadow-sm"></div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs font-black text-amber-600 tracking-wide">晚上聚會</span>
+                <span class="text-[11px] text-amber-700 bg-amber-100 px-2 py-0.5 rounded font-bold">高潮壓軸</span>
+              </div>
+              <div class="font-bold text-gray-800 text-sm mt-0.5">全體 3-5 分鐘短講大會 🎤</div>
+              <p class="text-xs text-gray-500 mt-0.5">附帶「未投票罰酒 6 瓶執行儀式」與「投票獎懲」！</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Timeline Day 2 & Voting -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-stone-200/70 space-y-4">
+          <div class="flex items-center gap-2 pb-2 border-b border-gray-100">
+            <span class="w-7 h-7 rounded-xl bg-tainan-secondary text-white flex items-center justify-center font-black text-xs">D2</span>
+            <h2 class="font-extrabold text-base text-gray-800">12/13 (六) 第二天行程候選</h2>
+          </div>
+
+          <!-- Breakfast Options -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-gray-700 flex items-center gap-1">
+                <i class="ph-fill ph-egg-crack text-amber-500"></i> 早餐對決（2 選 1）
+              </span>
+              <span class="text-[11px] text-gray-400">點擊看地圖</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <a href="https://maps.app.goo.gl/XA54C4nPpNJoMFYg6" target="_blank" class="p-3 rounded-2xl border border-gray-200 hover:border-tainan-primary hover:bg-orange-50/40 transition block text-left group">
+                <div class="text-[11px] font-bold text-tainan-primary">選項 A</div>
+                <div class="font-bold text-gray-800 text-xs mt-0.5 group-hover:text-tainan-primary">民德虱目魚粥</div>
+                <div class="text-[10px] text-gray-500 mt-1 flex items-center gap-1">
+                  <i class="ph-bold ph-map-pin"></i> 步程較遠 (約25分)
+                </div>
+              </a>
+
+              <a href="https://maps.app.goo.gl/48RyJFwYPBnYwHXt8" target="_blank" class="p-3 rounded-2xl border border-gray-200 hover:border-tainan-primary hover:bg-orange-50/40 transition block text-left group">
+                <div class="text-[11px] font-bold text-tainan-primary">選項 B</div>
+                <div class="font-bold text-gray-800 text-xs mt-0.5 group-hover:text-tainan-primary">李媽媽民族鍋燒老店</div>
+                <div class="text-[10px] text-emerald-600 font-semibold mt-1 flex items-center gap-1">
+                  <i class="ph-bold ph-sneakers"></i> 忠義路超近 (約3分)
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Lunch Options -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-gray-700 flex items-center gap-1">
+                <i class="ph-fill ph-bowl-food text-orange-500"></i> 退房後午餐（已定案 ✨）
+              </span>
+              <span class="text-[11px] text-amber-700 bg-amber-50 px-2 py-0.5 rounded font-bold">叫車共乘前往</span>
+            </div>
+
+            <a href="https://maps.app.goo.gl/mQUWmMCDUSjNGK5X8" target="_blank" class="p-4 rounded-2xl border-2 border-tainan-primary/30 bg-orange-50/50 hover:bg-orange-50 transition block text-left group shadow-xs">
+              <div class="flex items-start justify-between">
+                <div>
+                  <div class="text-[11px] font-bold text-tainan-primary uppercase tracking-wider">精緻日式創作</div>
+                  <div class="font-extrabold text-gray-900 text-sm mt-0.5 group-hover:text-tainan-primary flex items-center gap-1">
+                    水鳥和洋創作料理（府城店）
+                    <i class="ph-bold ph-arrow-up-right text-xs text-tainan-primary"></i>
+                  </div>
+                </div>
+                <span class="w-8 h-8 rounded-xl bg-white border border-orange-200 flex items-center justify-center text-tainan-primary shadow-xs">
+                  <i class="ph-bold ph-navigation-arrow"></i>
+                </span>
+              </div>
+              <p class="text-[11px] text-gray-600 mt-2">
+                主打精緻和洋料理、定食與創意日料。距離中西區較遠（東區東安路），退房後大家直接分搭 2-3 台計程車過去最輕鬆！
+              </p>
+            </a>
+          </div>
+
+          <div class="bg-gray-50 rounded-2xl p-3 text-xs text-gray-600 flex items-center gap-2">
+            <i class="ph-fill ph-coffee text-tainan-secondary text-base shrink-0"></i>
+            <span>吃完午餐後前往質感咖啡廳享受下午，或依車次自由解散！</span>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 2: 3-5分鐘短講 (TALK SHOW) -->
+      <section id="content-talk" class="space-y-4 hidden">
+        
+        <div class="bg-gradient-to-br from-indigo-900 to-purple-900 text-white rounded-3xl p-6 shadow-md relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-purple-500/20 rounded-full blur-xl pointer-events-none"></div>
+
+          <div class="flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-1">
+            <i class="ph-bold ph-sparkle"></i> Showcase Time
+          </div>
+          <h2 class="text-2xl font-black text-white">第一屆個人短講分享會</h2>
+          <p class="text-indigo-200 text-xs mt-1 leading-relaxed">
+            每人 3～5 分鐘，不求嚴肅、只求精彩！讓大家看見你最獨特有趣的一面。
+          </p>
+
+          <div class="grid grid-cols-2 gap-2 mt-4 text-xs font-semibold">
+            <div class="bg-white/10 rounded-xl p-2.5 flex items-center gap-2">
+              <i class="ph-bold ph-television text-base text-yellow-300"></i>
+              <span>現場有電視螢幕</span>
+            </div>
+            <div class="bg-white/10 rounded-xl p-2.5 flex items-center gap-2">
+              <i class="ph-bold ph-microphone-stage text-base text-pink-300"></i>
+              <span>準備好麥克風</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rules & Topic Cards -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-stone-200/70 space-y-4">
+          <h3 class="font-bold text-sm text-gray-800 flex items-center gap-2">
+            <i class="ph-fill ph-lightbulb text-amber-500"></i> 主題靈感完全不限
+          </h3>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-3 bg-stone-50 rounded-2xl border border-stone-200/60">
+              <span class="font-bold text-gray-800 block mb-0.5">💬 近況八卦 / 生活樂趣</span>
+              <span class="text-gray-500 text-[11px]">最近的生活體悟、感情或好笑事</span>
+            </div>
+            <div class="p-3 bg-stone-50 rounded-2xl border border-stone-200/60">
+              <span class="font-bold text-gray-800 block mb-0.5">💼 工作的荒謬與快樂</span>
+              <span class="text-gray-500 text-[11px]">在職場上的奇葩經歷或成就感</span>
+            </div>
+            <div class="p-3 bg-stone-50 rounded-2xl border border-stone-200/60">
+              <span class="font-bold text-gray-800 block mb-0.5">🍿 推坑一部電影 / 書</span>
+              <span class="text-gray-500 text-[11px]">一部深深打動你的靈魂作品</span>
+            </div>
+            <div class="p-3 bg-stone-50 rounded-2xl border border-stone-200/60">
+              <span class="font-bold text-gray-800 block mb-0.5">🤖 AI 作品或酷技能</span>
+              <span class="text-gray-500 text-[11px]">展示自己生成的圖、影片或玩具</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-gray-100">
+            <h3 class="font-bold text-sm text-gray-800 flex items-center gap-2 mb-2">
+              <i class="ph-fill ph-trophy text-tainan-primary"></i> 評審投票與獎懲
+            </h3>
+            <div class="space-y-2 text-xs text-gray-600">
+              <div class="flex items-start gap-2">
+                <span class="w-4 h-4 rounded-full bg-orange-100 text-tainan-primary font-bold flex items-center justify-center shrink-0 text-[10px]">1</span>
+                <span>分享完開放現場自由提問互動，笑點滿滿。</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="w-4 h-4 rounded-full bg-orange-100 text-tainan-primary font-bold flex items-center justify-center shrink-0 text-[10px]">2</span>
+                <span>全體 11 人輪完後，立即匿名投票選出最好與最差 3 位！</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="w-4 h-4 rounded-full bg-orange-100 text-tainan-primary font-bold flex items-center justify-center shrink-0 text-[10px]">3</span>
+                <span class="font-semibold text-rose-600">【懲罰】後三名隔天早上負責幫大家跑腿買早餐、退房時倒垃圾清理！</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Built-in 5 min presentation timer utility -->
+          <div class="mt-4 bg-gray-900 text-white rounded-2xl p-4 text-center">
+            <span class="text-[11px] text-gray-400 font-bold uppercase tracking-wider block">當天現場專用 · 報告計時器</span>
+            <div id="timerDisplay" class="text-3xl font-mono font-black my-2 text-amber-400">05:00</div>
+            <div class="flex justify-center gap-2">
+              <button onclick="startTimer()" id="timerStartBtn" class="px-4 py-1.5 bg-tainan-primary rounded-xl text-xs font-bold active:scale-95 transition">開始</button>
+              <button onclick="pauseTimer()" class="px-4 py-1.5 bg-white/20 rounded-xl text-xs font-bold active:scale-95 transition">暫停</button>
+              <button onclick="resetTimer()" class="px-4 py-1.5 bg-white/10 rounded-xl text-xs font-bold active:scale-95 transition">重設</button>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 3: 罰酒懲罰專區 (PUNISHMENT) -->
+      <section id="content-punish" class="space-y-4 hidden">
+        
+        <div class="bg-gradient-to-br from-rose-700 to-red-900 text-white rounded-3xl p-6 shadow-md relative overflow-hidden">
+          <div class="flex items-center gap-2 text-rose-300 text-xs font-bold uppercase tracking-wider mb-1">
+            <i class="ph-bold ph-warning-octagon"></i> 公平正義公告
+          </div>
+          <h2 class="text-2xl font-black text-white">未投票戰犯裁決處</h2>
+          <p class="text-rose-200 text-xs mt-1">
+            當初在晚餐選擇環節「未履行投票公民權利」之兩位好友...
+          </p>
+
+          <div class="mt-5 bg-black/30 backdrop-blur-sm rounded-2xl p-4 border border-white/20 text-center">
+            <span class="text-xs text-rose-300 font-semibold block mb-1">最高法院判決結果</span>
+            <div class="text-3xl font-black text-amber-300 tracking-wide flex items-center justify-center gap-2">
+              <i class="ph-fill ph-brandy text-2xl"></i> 罰喝 6 瓶燒酒
+            </div>
+            <p class="text-[11px] text-white/80 mt-2">
+              當晚於短講大會前盛大開喝，請兩位義士做好喉嚨發熱之心理準備！
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-stone-200/70">
+          <h3 class="font-bold text-sm text-gray-800 flex items-center gap-2 mb-3">
+            <i class="ph-fill ph-beer-bottle text-amber-500 text-base"></i> 罰酒自救規章
+          </h3>
+          <ul class="text-xs text-gray-600 space-y-2.5">
+            <li class="flex items-start gap-2">
+              <span class="text-tainan-primary font-bold">●</span>
+              <span>可自選燒酒口味（原味、葡萄、水蜜桃，現場公費採買）。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-tainan-primary font-bold">●</span>
+              <span>短講大會表現極佳獲得第一名者，可豁免 1 瓶由觀眾代喝。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-tainan-primary font-bold">●</span>
+              <span>理性飲酒，以同樂炒熱氣氛為主，喝慢點、水要多喝！</span>
+            </li>
+          </ul>
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 4: 費用匯款 (PAYMENT) -->
+      <section id="content-payment" class="space-y-4 hidden">
+        
+        <!-- Total breakdown card -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-stone-200/70">
+          <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+            <div>
+              <span class="text-xs font-bold text-gray-400 uppercase">Trip Expense</span>
+              <h2 class="text-xl font-black text-gray-800">費用明細分攤</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-orange-50 text-tainan-primary font-black text-xs">
+              共 11 位夥伴
+            </span>
+          </div>
+
+          <div class="mt-4 space-y-3">
+            <div class="flex justify-between items-center text-xs">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                  <i class="ph-bold ph-house-line text-sm"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-gray-800">Airbnb 住宿費</div>
+                  <div class="text-[10px] text-gray-400">總額 $13,545 ÷ 11人</div>
+                </div>
+              </div>
+              <div class="font-extrabold text-gray-800 text-sm">$1,231</div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+                  <i class="ph-bold ph-martini text-sm"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-gray-800">短講趴酒水餅乾公費</div>
+                  <div class="text-[10px] text-gray-400">含罰酒 6 瓶、下酒零食（多退少補）</div>
+                </div>
+              </div>
+              <div class="font-extrabold text-gray-800 text-sm">$500</div>
+            </div>
+
+            <div class="pt-3 border-t border-dashed border-gray-200 flex justify-between items-baseline">
+              <span class="font-black text-gray-800 text-sm">每人應匯總額</span>
+              <div class="text-right">
+                <span class="text-2xl font-black text-tainan-primary tracking-tight">$1,731</span>
+                <span class="text-xs text-gray-500 font-bold ml-1">NTD</span>
+                <div class="text-[10px] text-gray-400">可轉整數 $1,730 或 $1,750</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bank Account Card -->
+        <div class="bg-gradient-to-br from-tainan-dark to-stone-800 text-white rounded-3xl p-5 shadow-lg relative">
+          <div class="flex justify-between items-start">
+            <span class="text-xs font-semibold text-gray-400 flex items-center gap-1">
+              <i class="ph-bold ph-bank"></i> 匯款帳戶資訊
+            </span>
+            <span class="text-[10px] font-bold px-2 py-0.5 bg-white/20 rounded-md">行前預先繳交</span>
+          </div>
+
+          <div class="mt-4">
+            <div class="text-xs text-gray-400">銀行 / 代碼</div>
+            <div class="text-base font-bold tracking-wide mt-0.5">台北富邦銀行（012）</div>
+          </div>
+
+          <div class="mt-3">
+            <div class="text-xs text-gray-400">帳號（點擊即複製）</div>
+            <div onclick="copyText('0081680015201025', '富邦銀行帳號已複製！')" class="text-lg sm:text-xl font-mono font-extrabold text-amber-300 tracking-wider flex items-center justify-between cursor-pointer active:opacity-75 mt-0.5">
+              <span>0081680015201025</span>
+              <i class="ph-bold ph-copy text-base text-gray-300"></i>
+            </div>
+          </div>
+
+          <div class="mt-3 flex justify-between items-center text-xs text-gray-300">
+            <div class="text-[11px] text-amber-200">※ 匯款完成後請於群組告知後五碼以利對帳</div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- Bottom Action Floating Bar -->
+    <div class="fixed bottom-3 inset-x-0 max-w-md mx-auto px-4 z-50">
+      <div class="bg-white/95 backdrop-blur-md border border-stone-200/80 p-2 rounded-2xl shadow-xl flex items-center gap-2">
+        <button onclick="copyLineAnnouncement()" class="flex-1 py-3 bg-gradient-to-r from-tainan-primary to-[#D85A3F] text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition">
+          <i class="ph-bold ph-chat-circle-dots text-base"></i> 複製一鍵發 LINE 群文字
+        </button>
+        <button onclick="openShareModal()" class="w-12 h-11 rounded-xl bg-orange-50 border border-orange-200 text-tainan-primary flex items-center justify-center active:scale-95 transition">
+          <i class="ph-bold ph-share-network text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-6 inset-x-0 max-w-xs mx-auto z-50 transform -translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+      <div class="bg-tainan-dark/95 backdrop-blur-md text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl flex items-center justify-center gap-2 text-center border border-white/10">
+        <i class="ph-fill ph-check-circle text-emerald-400 text-sm"></i>
+        <span id="toastMsg">已複製到剪貼簿</span>
+      </div>
+    </div>
+
+    <!-- Share Guide Modal -->
+    <div id="shareModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-end justify-center backdrop-blur-xs">
+      <div class="bg-white w-full max-w-md rounded-t-3xl p-6 space-y-4 animate-slide-up">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-base text-gray-800">分享此頁面或文字</h3>
+          <button onclick="closeShareModal()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500">
+            <i class="ph-bold ph-x"></i>
+          </button>
+        </div>
+        <p class="text-xs text-gray-500">
+          你可以直接複製下方排版好的 LINE 訊息貼到群組，朋友也可以在手機上瀏覽這份完整行前通知！
+        </p>
+        <div class="space-y-2">
+          <button onclick="copyLineAnnouncement(); closeShareModal();" class="w-full py-3 bg-tainan-primary text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+            <i class="ph-bold ph-copy text-sm"></i> 複製 LINE 完整文案
+          </button>
+          <button onclick="closeShareModal()" class="w-full py-2.5 bg-gray-100 text-gray-600 rounded-xl text-xs font-bold">
+            關閉
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Tab Switching Logic
+    function switchTab(tabId) {
+      const tabs = ['itinerary', 'talk', 'punish', 'payment'];
+      
+      tabs.forEach(tab => {
+        const content = document.getElementById(`content-${tab}`);
+        const btn = document.getElementById(`tab-${tab}`);
+        
+        if (tab === tabId) {
+          content.classList.remove('hidden');
+          btn.className = 'tab-btn flex-1 py-2 rounded-xl text-center transition-all bg-tainan-primary text-white shadow-sm flex items-center justify-center gap-1';
+        } else {
+          content.classList.add('hidden');
+          btn.className = 'tab-btn flex-1 py-2 rounded-xl text-center transition-all hover:text-tainan-primary text-gray-500 flex items-center justify-center gap-1';
+        }
+      });
+    }
+
+    // Toast Toast helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.innerText = msg;
+      toast.classList.remove('-translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('-translate-y-16', 'opacity-0');
+      }, 2200);
+    }
+
+    // Safe Clipboard Copying
+    function copyText(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || '複製成功！');
+      } catch (err) {
+        showToast('複製失敗，請手動選取');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Modal controls
+    function openShareModal() {
+      document.getElementById('shareModal').classList.remove('hidden');
+    }
+    function closeShareModal() {
+      document.getElementById('shareModal').classList.add('hidden');
+    }
+
+    // LINE Notification Text Generator
+    function copyLineAnnouncement() {
+      const lineText = `📢【12/12 - 12/13 台南二日遊行前通知】🎉
+
+主打「悠閒散步＋吃爆台南＋深度短講大會」，總共 11 位好友出發，請大家務必看過以下資訊喔！
+
+━━━━━━━━━━━━━
+📍 集合資訊
+━━━━━━━━━━━━━
+▪ 集合時間：12/12（五）14:30 前
+▪ 集合地點：民宿門口集合
+▪ 民宿地址：台南市中西區忠義路二段158巷11號
+▪ 交通方式：各自前往台南，市區內以「走路散步」為主，請穿好走的鞋！
+▪ 入住時間：15:00 Check-in（有電視投影、麥克風）
+
+━━━━━━━━━━━━━
+🗺 行程概覽
+━━━━━━━━━━━━━
+【Day 1｜12/12】
+▪ 14:30 民宿前集合 ➜ 15:00 入住放行李
+▪ 晚餐：梅鑫海產（海安路散步過去）
+▪ 晚上：重頭戲「第一屆個人短講分享大會」🎤
+
+【Day 2｜12/13】
+▪ 早餐（二擇一投票中）：
+  A. 民德虱目魚粥
+  B. 李媽媽民族鍋燒老店
+▪ 退房後午餐（已定案）：
+  👉 水鳥和洋創作料理（東區東安路，退房後叫車共乘前往）
+▪ 下午：找間舒服的咖啡廳喝一杯 / 自由解散
+
+━━━━━━━━━━━━━
+🎤 晚上焦點活動：個人短講分享會
+━━━━━━━━━━━━━
+大家準備好各自的 Showcase！
+1. 時間：每人 3～5 分鐘。
+2. 主題：完全不限！生活近況、工作樂趣、推坑電影、唱一首歌、展示 AI 作品都可以。
+3. 媒介：形式不拘，照片、影片、PPT、單口喜劇、純清唱皆可。現場備有電視螢幕與麥克風支援！
+4. 規則：分享後有提問互動，全員輪完後投票選出最好與最差各 3 位！
+   👉 懲罰：後三名隔天早上負責幫全場跑腿買早餐、退房時倒垃圾整理！
+
+━━━━━━━━━━━━━
+⚠️ 特別懲罰公告
+━━━━━━━━━━━━━
+當初在晚餐選擇環節「沒有投票」的兩位朋友：
+👉 當晚直接處分「罰喝六瓶燒酒」，敬請做好心理準備 🍾
+
+━━━━━━━━━━━━━
+💰 費用收取
+━━━━━━━━━━━━━
+▪ 民宿費用：$1,231 / 人（總額 $13,545 ÷ 11人）
+▪ 活動公費：$500 / 人（用於買酒水、零食、下酒菜，採多退少補）
+👉 每人預先匯款金額：$1,731 元（可轉整數 $1,730 或 $1,750）
+
+▪ 匯款帳號：
+  銀行：台北富邦銀行（代碼 012）
+  帳號：0081680015201025
+請大家出發前完成轉帳，並在群組回報後五碼，謝謝大家配合！`;
+
+      copyText(lineText, '已複製 LINE 完整通知文案！');
+    }
+
+    // 5-min Short Talk Presentation Timer
+    let timeLeft = 300;
+    let timerId = null;
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      document.getElementById('timerDisplay').innerText = 
+        `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      if (timerId !== null) return;
+      timerId = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerId);
+          timerId = null;
+          showToast('⏰ 時間到！請全場給予熱烈掌聲！');
+        }
+      }, 1000);
+      document.getElementById('timerStartBtn').innerText = '計時中...';
+    }
+
+    function pauseTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        document.getElementById('timerStartBtn').innerText = '繼續';
+      }
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timeLeft = 300;
+      updateTimerDisplay();
+      document.getElementById('timerStartBtn').innerText = '開始';
+    }
+  </script>
+</body>
+</html>
